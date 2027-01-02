@@ -9,7 +9,7 @@ from config import (
 )
 
 
-def plot_results(results, metrics):
+def plot_results(results, metrics, controller_name="PID"):
 
     time = results["time"]
     angle = results["angle"]
@@ -94,7 +94,7 @@ def plot_results(results, metrics):
     # 3. Control torque
     # --------------------------------
 
-    axes[2].plot(time, torque, label="PID torque")
+    axes[2].plot(time, torque, label=f"{controller_name} torque")
 
     axes[2].axhline(0, linestyle="--")
 
@@ -113,9 +113,9 @@ def plot_results(results, metrics):
 
     # Overall figure
     fig.suptitle(
-        "Self-Balancing Robot - PID Simulation",
-        fontsize=15
-    )
+    f"Self-Balancing Robot - {controller_name} Simulation",
+    fontsize=15
+)
 
     plt.tight_layout()
-    plt.show()
+    return fig
